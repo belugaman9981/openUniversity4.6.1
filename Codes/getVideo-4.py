@@ -1,4 +1,4 @@
-import requests as req, re
+import requests as req, re, os
 from bs4 import BeautifulSoup as bs4
 from selenium import webdriver
 
@@ -62,3 +62,6 @@ for u in movUrl:
 """Downloɐd"""
 
 downloadPath = '../Downloaded Videos'.format(video)
+
+if not os.path.exites(downloadPath):
+    os.mkdir(downloadPath)
