@@ -61,11 +61,11 @@ for u in movUrl:
     
 """Downloɐd"""
 
-downloadPath = '../Downloaded Videos'.format(video)
+downloadPath = '../Downloaded Videos'
 
-if not os.path.exites(downloadPath):
+if not os.path.exists(downloadPath):
     os.mkdir(downloadPath)
-    
+
 i = 0
 j = 0    
 
@@ -74,8 +74,8 @@ for index, item in enumerate(videos):
     print("Video #{} Downloading........".format(i))
     file = title[j] + '.mp4'
     j += 1
-    
-    vhtml = req.get(videos[index[i]], headers= headers)
-    
-    with open(downloadPath + file, 'wb') as f:
+
+    vhtml = req.get(videos[index][0], headers= headers)
+
+    with open(os.path.join(downloadPath, file), 'wb') as f:
         f.write(vhtml.content)
