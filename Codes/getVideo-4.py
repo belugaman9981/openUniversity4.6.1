@@ -65,3 +65,12 @@ downloadPath = '../Downloaded Videos'.format(video)
 
 if not os.path.exites(downloadPath):
     os.mkdir(downloadPath)
+    
+i = 0
+j = 0    
+
+for index, item in enumerate(videos):
+    i += 1
+    print("Video #{} Downloading........".format(i))
+    file = title[j] + '.mp4'
+    j += 1
