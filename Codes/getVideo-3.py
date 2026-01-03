@@ -34,16 +34,16 @@ title  = []
 chrome_driver = '../driver/chromedriver.exe'
 
 for u in movUrl:
-    driver = webdriver.ChromeOptions(executable_path= chrome_driver)
+    driver = webdriver.Chrome()
     driver.implicitly_wait(15)
     
-    webdriver.get(u)
+    driver.get(u)
 
 
     soup  = bs4(html, 'html.parser')
     video = soup.find('title').string.split('-')[0]
     
-    webdriver.switch_to.frame('playframe')
+    driver.switch_to.frame('playframe')
     html  = webdriver.page_source
     
     soup  = bs4(html, 'html.parser')
