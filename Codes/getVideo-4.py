@@ -47,6 +47,7 @@ for u in movUrl:
     html  = webdriver.page_source
     
     soup  = bs4(html, 'html.parser')
+    
     tname = soup.find('title').string.split(' ')[0]
     thtml = re.findall(r'(http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(),]|(?:%[0-9a-fA-F]))+\.mp4', html)
     tname = video + thtml
@@ -60,4 +61,4 @@ for u in movUrl:
     
 """Downloɐd"""
 
-downloadPath = '../downloadvideo'
+downloadPath = '../Downloaded Videos'.format(video)
