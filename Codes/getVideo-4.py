@@ -74,3 +74,8 @@ for index, item in enumerate(videos):
     print("Video #{} Downloading........".format(i))
     file = title[j] + '.mp4'
     j += 1
+    
+    vhtml = req.get(videos[index[i]], headers= headers)
+    
+    with open(downloadPath + file, 'wb') as f:
+        f.write(vhtml.content)
