@@ -38,13 +38,19 @@ for u in movUrl:
 
     # FIX 2: ensure we are at top level, then switch
     driver.switch_to.default_content()
-    driver.switch_to.frame('playframe')
+    driver.switch_to.default_content()
+
+    iframe = driver.find_element("tag name", "iframe")
+    driver.switch_to.frame(iframe)
+
 
     # FIX 3: correct object
     html = driver.page_source
     soup = bs4(html, 'html.parser')
 
-    tname = soup.find('title').string.split(' ')[0]
+    title_tag = soup.find('title')
+    tname = title_tag.string.split(' ')[0] if title_tag and title_tag.string else ''
+
     thtml = re.findall(
         r'https?://[^\s\'"]+\.mp4',
         html
