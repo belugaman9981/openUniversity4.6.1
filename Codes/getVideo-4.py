@@ -12,7 +12,6 @@ headers = {
 
 url  = "https://kaka.china-mt.org/anime/54628/"
 html = req.get(url, headers=headers).text
-print(html)
 
 soup = bs4(html, 'html.parser')
 
@@ -21,61 +20,67 @@ movUrls = soup.find('div', class_='movurl').find_all('a')
 movUrl = []
 
 for u in movUrls:
-    movUrl.append(u.get("href"))
+    movUrl.append(serverUrl + u.get("href"))
 
-for index, item in enumerate(movUrl):
-    movUrl[index] = serverUrl + item
-    print(serverUrl + item)
-    
-    
 videos = []
 title  = []
-
-chrome_driver = '../driver/chromedriver.exe'
 
 for u in movUrl:
     driver = webdriver.Chrome()
     driver.implicitly_wait(15)
-    
+
     driver.get(u)
 
-
-    soup  = bs4(html, 'html.parser')
+    # FIX 1: update html AFTER selenium loads page
+    html = driver.page_source
+    soup = bs4(html, 'html.parser')
     video = soup.find('title').string.split('-')[0]
-    
+
+    # FIX 2: ensure we are at top level, then switch
+    driver.switch_to.default_content()
     driver.switch_to.frame('playframe')
-    html  = webdriver.page_source
-    
-    soup  = bs4(html, 'html.parser')
-    
+
+    # FIX 3: correct object
+    html = driver.page_source
+    soup = bs4(html, 'html.parser')
+
     tname = soup.find('title').string.split(' ')[0]
-    thtml = re.findall(r'(http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(),]|(?:%[0-9a-fA-F]))+\.mp4', html)
-    tname = video + thtml
-    
-    title.append(tname)
-    videos.append(thtml)
-    
-    webdriver.quit()
-    
-    
-    
-"""Downloɐd"""
+    thtml = re.findall(
+        r'https?://[^\s\'"]+\.mp4',
+        html
+    )
+
+    # FIX 4: avoid string + list crash
+    if thtml:
+        title.append(video)
+        videos.append(thtml)
+
+    # FIX 5: correct object
+    driver.quit()
+
+
+"""Download"""
 
 downloadPath = '../Downloaded Videos'
-
-if not os.path.exists(downloadPath):
-    os.mkdir(downloadPath)
+os.makedirs(downloadPath, exist_ok=True)   # FIX 6
 
 i = 0
-j = 0    
+j = 0
 
 for index, item in enumerate(videos):
     i += 1
     print("Video #{} Downloading........".format(i))
-    file = title[j] + '.mp4'
+
+    # FIX 7: safe filename
+    safe_title = re.sub(r'[\\/:*?"<>|]', '_', title[j])
+    file = safe_title + '.mp4'
     j += 1
 
-    vhtml = req.get(videos[index][0], headers= headers)
+    # FIX 8: prevent IndexError
+    if not videos[index]:
+        continue
+
+    vhtml = req.get(videos[index][0], headers=headers)
 
     with open(os.path.join(downloadPath, file), 'wb') as f:
         f.write(vhtml.content)
