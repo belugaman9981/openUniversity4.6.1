@@ -55,9 +55,3 @@ for u in movUrl:
     videos.append(thtml)
     
     webdriver.quit()
-    
-    
-    
-"""Downloɐd"""
-
-downloadPath = '../downloadvideo'
